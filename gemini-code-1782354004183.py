@@ -6,15 +6,18 @@ from scipy.signal import find_peaks
 # --- Page Config ---
 st.set_page_config(page_title="Distillation Tower Gamma Analyzer", layout="wide")
 st.title("🏗️ Distillation Tower Gamma Scan Analyzer")
-st.write("Upload your Height vs. Gamma Count CSV data to detect internal trays.")
+st.write("Upload your Height vs. Gamma Count CSV or XLSX data to detect internal trays.")
 
 # --- File Uploader ---
 # Uploading the 'Data Gamma Group 1 Yabedabedu' file
-uploaded_file = st.file_uploader("Upload Gamma Data (CSV)", type=['csv'])
+uploaded_file = st.file_uploader("Upload Gamma Data (CSV or XLSX)", type=['csv', 'xlsx'])
 
 if uploaded_file is not None:
     # 1. Read the data
-    df = pd.read_csv(uploaded_file)
+    if uploaded_file.name.endswith('.xlsx'):
+        df = pd.read_excel(uploaded_file)
+    else:
+        df = pd.read_csv(uploaded_file)
     
     # Ensure column names match expectations
     if 'Height' in df.columns and 'GammaCount' in df.columns:
@@ -74,4 +77,4 @@ if uploaded_file is not None:
         st.dataframe(tray_data[['Tray Number', 'Height', 'GammaCount']].set_index('Tray Number'))
         
     else:
-        st.error("CSV must contain 'Height' and 'GammaCount' columns.")
+        st.error("File must contain 'Height' and 'GammaCount' columns.")
