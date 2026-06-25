@@ -23,7 +23,7 @@ if uploaded_file is not None:
     if 'Height' in df.columns and 'GammaCount' in df.columns:
         
         st.subheader("Raw Data Preview")
-        st.dataframe(df.head())
+        st.dataframe(df)
 
         # 2. Process Data: Find Trays (Valleys in Gamma Counts)
         # We invert the signal to use a standard peak-finding algorithm
